@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lasagna Loader</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #fff8f0;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    form {
+      margin-top: 100px;
+    }
+
+    #loading-screen {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #fff8e1;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #stack-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ingredient {
+      width: 200px;
+      height: 30px;
+      margin: 2px 0;
+      border-radius: 5px;
+    }
+
+    .sauce { background: #e74c3c; }
+    .pasta { background: #f5d76e; }
+    .cheese { background: #f1c40f; }
+    .meat { background: #a93226; }
+    .top-cheese { background: #f9e79f; }
+
+    .checkmark {
+      font-size: 3rem;
+      color: green;
+      display: none;
+      margin-top: 20px;
+    }
+
+    #confirmation {
+      font-size: 1.5rem;
+      color: green;
+      display: none;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Add Your Recipe</h1>
+  <form id="recipe-form">
+    <input type="text" placeholder="Recipe name" required />
+    <button type="submit">Submit</button>
+  </form>
+
+  <div id="loading-screen">
+    <div id="stack-container"></div>
+    <div class="checkmark">✔️</div>
+    <div id="confirmation">Your recipe has been added!</div>
+  </div>
+
+  <script>
+    const form = document.getElementById('recipe-form');
+    const loadingScreen = document.getElementById('loading-screen');
+    const stackContainer = document.getElementById('stack-container');
+    const checkmark = document.querySelector('.checkmark');
+    const confirmation = document.getElementById('confirmation');
+
+    const ingredients = [
+      'sauce', 'pasta', 'cheese', 'meat', 'pasta', 'top-cheese'
+    ];
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.style.display = 'none';
+      loadingScreen.style.display = 'flex';
+      stackContainer.innerHTML = ''; // Clear any previous stack
+
+      ingredients.forEach((type, index) => {
+        setTimeout(() => {
+          const div = document.createElement('div');
+          div.className = `ingredient ${type}`;
+          stackContainer.appendChild(div);
+        }, index * 500);
+      });
+
+      // Show checkmark & confirmation after stack is built
+      setTimeout(() => {
+        checkmark.style.display = 'block';
+        confirmation.style.display = 'block';
+      }, ingredients.length * 500 + 500);
+    });
+  </script>
+
+</body>
+</html>

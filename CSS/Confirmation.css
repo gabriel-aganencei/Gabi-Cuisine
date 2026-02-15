@@ -1,0 +1,42 @@
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  position: relative;
+  font-family: sans-serif;
+}
+
+.lasagna-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+.ingredient {
+  width: 200px;
+  height: 20px;
+  position: absolute;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.5s, top 0.5s;
+}
+
+.cheese { background: #ffd700; }
+.meat { background: #a52a2a; }
+.pasta { background: #f4a460; }
+.sauce { background: #b22222; }
+
+.checkmark {
+  font-size: 48px;
+  color: green;
+  display: none;
+  margin-top: 20px;
+}
+
+.message {
+  display: none;
+  font-size: 18px;
+  margin-top: 10px;
+}
